@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio | น.ส.ญารินดา เอื้อเฟื้อ - โรงเรียนธัญรัตน์</title>
+    
+    <!-- โหลดฟอนต์ Prompt จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- โหลดไอคอนจาก Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ตั้งค่าตัวแปรสีธีมน้ำเงิน-ขาว */
+        :root {
+            --primary-blue: #1e40af;      /* น้ำเงินเข้ม */
+            --secondary-blue: #3b82f6;    /* น้ำเงินสว่าง */
+            --accent-blue: #60a5fa;       /* ฟ้าสดใส */
+            --bg-light: #f8fafc;          /* ขาวอมฟ้าอ่อน */
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 10px rgba(30, 64, 175, 0.05);
+            --shadow-md: 0 10px 25px rgba(30, 64, 175, 0.08);
+            --shadow-lg: 0 20px 40px rgba(30, 64, 175, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar / เมนูนำทาง */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo span {
+            font-weight: 400;
+            color: var(--secondary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-blue);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .btn-github-nav {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .btn-github-nav::after {
+            display: none;
+        }
+
+        .btn-github-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Section ทั่วไป */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary-blue);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: var(--secondary-blue);
+        }
+
+        /* 1. ส่วนหน้าแรก (Hero Section) */
+        #home {
+            padding-top: 8.5rem;
+            padding-bottom: 4rem;
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-welcome {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-subtitle-en {
+            color: #60a5fa;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-name {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .hero-name span {
+            color: var(--secondary-blue);
+        }
+
+        .hero-role {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid #bfdbfe;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary-blue);
+            background: #eff6ff;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .tag-pill {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tag-pill i {
+            color: var(--secondary-blue);
+        }
+
+        /* กรอบรูปภาพโปรไฟล์สไตล์โมเดิร์น */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame {
+            width: 320px;
+            height: 400px;
+            background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+            border-radius: 160px;
+            border: 8px solid var(--white);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder-icon {
+            font-size: 4rem;
+            color: var(--secondary-blue);
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow-md);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge-top {
+            top: 40px;
+            right: -10px;
+        }
+
+        .badge-bottom {
+            bottom: 50px;
+            left: -20px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* การ์ดสถิติด้านล่าง Hero */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #bfdbfe;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            background: #eff6ff;
+            color: var(--secondary-blue);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-number {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* 2. ส่วนแนะนำตัว (About Section) */
+        #about {
+            background: var(--white);
+            border-radius: 30px;
+            box-shadow: var(--shadow-sm);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .info-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-list i {
+            color: var(--secondary-blue);
+            width: 20px;
+        }
+
+        .skills-box {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .skills-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .skill-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-group-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-chip {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* 3. ส่วนผลงาน (Portfolio / Projects Section) */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary-blue);
+            color: var(--white);
+            border-color: var(--secondary-blue);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-banner {
+            height: 160px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .project-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 0.25rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .project-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tech span {
+            font-size: 0.75rem;
+            background: #eff6ff;
+            color: var(--primary-blue);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .project-link {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary-blue);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .project-link:hover {
+            color: var(--primary-blue);
+        }
+
+        /* 4. ส่วนกิจกรรม (Activities Section) */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--secondary-blue);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .activity-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #eff6ff;
+            color: var(--secondary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .activity-date {
+            font-size: 0.85rem;
+            color: var(--secondary-blue);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .activity-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .activity-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .activity-tag {
+            display: inline-block;
+            margin-top: 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--primary-blue);
+            background: #eff6ff;
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            align-self: flex-start;
+        }
+
+        /* Footer / ส่วนท้ายเว็บไซต์สำหรับข้อมูลติดต่อสาธารณะ */
+        footer {
+            background: #0f172a;
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .footer-contact h4, .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: #e2e8f0;
+        }
+
+        .footer-contact ul, .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-contact li, .footer-links li {
+            margin-bottom: 0.8rem;
+            color: #94a3b8;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1e293b;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 1.5rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive สำหรับมือถือและแท็บเล็ต */
+        @media (max-width: 900px) {
+            .hero-grid, .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-role, .hero-buttons, .hero-tags {
+                justify-content: center;
+            }
+
+            .hero-desc {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-name {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1.2rem;
+                box-shadow: var(--shadow-md);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- เมนูนำทาง (Navigation Bar) -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-laptop-code"></i>
+                Yarinda<span>.portfolio</span>
+            </a>
+            
+            <button class="hamburger" id="hamburger-btn" aria-label="เปิดเมนู">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">หน้าแรก</a></li>
+                <li><a href="#about">แนะนำตัว</a></li>
+                <li><a href="#portfolio">ผลงาน</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <li>
+                    <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn-github-nav">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 1. ส่วนหน้าแรก (Home / Hero) -->
+    <section id="home">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-welcome">
+                    <i class="fa-solid fa-sparkles"></i> WELCOME TO MY E-PORTFOLIO
+                </div>
+                <div class="hero-subtitle-en">Technology & Programming Portfolio</div>
+                <h1 class="hero-name">น.ส.<span>ญารินดา</span><br>เอื้อเฟื้อ</h1>
+                <div class="hero-role">
+                    <span><i class="fa-solid fa-school"></i> โรงเรียนธัญรัตน์</span>
+                    <span>•</span>
+                    <span>แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์</span>
+                </div>
+                <p class="hero-desc">
+                    พื้นที่รวบรวมผลงานด้านเทคโนโลยี การเขียนโปรแกรม การทดลองทางวิทยาศาสตร์ และกิจกรรมสร้างสรรค์ ทั้งการทำภาพยนตร์สั้นและการประพันธ์โน้ตเพลง
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn-primary">
+                        <i class="fa-solid fa-folder-open"></i> ชมผลงานและโปรเจกต์
+                    </a>
+                    <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                        <i class="fa-brands fa-github"></i> เปิดดู GitHub Repository
+                    </a>
+                </div>
+
+                <div class="hero-tags">
+                    <span class="tag-pill"><i class="fa-solid fa-flask"></i> แผนการเรียนวิทย์-คณิต</span>
+                    <span class="tag-pill"><i class="fa-solid fa-code"></i> Coding & Tech</span>
+                    <span class="tag-pill"><i class="fa-solid fa-film"></i> งานอดิเรก: ดูหนัง</span>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <div class="photo-frame">
+                    <!-- สามารถเปลี่ยนแท็กด้านล่างเป็น <img src="your-photo.jpg" alt="รูปโปรไฟล์" style="width:100%; height:100%; object-fit:cover;"> -->
+                    <i class="fa-solid fa-user-graduate photo-placeholder-icon"></i>
+                    <strong style="color: var(--primary-blue);">YOUR PHOTO</strong>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">
+                        วางไฟล์รูปภาพ profile-photo.png
+                    </span>
+                </div>
+
+                <div class="floating-badge badge-top">
+                    <i class="fa-solid fa-atom" style="color: #0284c7;"></i> Sci-Math Program
+                </div>
+                <div class="floating-badge badge-bottom">
+                    <i class="fa-solid fa-clapperboard" style="color: var(--secondary-blue);"></i> Movie Lover
+                </div>
+            </div>
+        </div>
+
+        <!-- การ์ดสรุปข้อมูลหลัก -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-school"></i></div>
+                <div class="stat-number">โรงเรียนธัญรัตน์</div>
+                <div class="stat-label">สถานศึกษา</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-flask-vial"></i></div>
+                <div class="stat-number">วิทย์ – คณิต</div>
+                <div class="stat-label">แผนการเรียน</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-film"></i></div>
+                <div class="stat-number">ดูหนัง & สร้างสรรค์</div>
+                <div class="stat-label">งานอดิเรกและความสนใจ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ส่วนแนะนำตัว (About) -->
+    <section id="about">
+        <div class="section-header">
+            <span class="section-badge">ABOUT ME</span>
+            <h2 class="section-title">ข้อมูลส่วนตัวและ<span>ความสนใจ</span></h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>ผสานตรรกะทางวิทยาศาสตร์ เข้ากับความคิดสร้างสรรค์</h3>
+                <p>
+                    สวัสดีค่ะ ดิฉัน <strong>น.ส.ญารินดา เอื้อเฟื้อ</strong> กำลังศึกษาอยู่ในแผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ โรงเรียนธัญรัตน์ มีความสนใจเป็นพิเศษด้านเทคโนโลยีและการเขียนโปรแกรม รวมถึงการนำความรู้ทางวิทยาศาสตร์มาประยุกต์ใช้ในการสร้างสรรค์ผลงาน
+                </p>
+                <p>
+                    ในเวลาว่างชื่นชอบการ<strong>ดูหนัง</strong> เพื่อศึกษาการเล่าเรื่อง มุมกล้อง และดนตรีประกอบ ซึ่งเป็นแรงบันดาลใจสำคัญในการทำกิจกรรมผลิตภาพยนตร์สั้นและการแต่งโน้ตเพลง
+                </p>
+
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user"></i> <strong>ชื่อ-นามสกุล:</strong> น.ส.ญารินดา เอื้อเฟื้อ</li>
+                    <li><i class="fa-solid fa-school"></i> <strong>สถานศึกษา:</strong> โรงเรียนธัญรัตน์</li>
+                    <li><i class="fa-solid fa-graduation-cap"></i> <strong>แผนการเรียน:</strong> วิทยาศาสตร์-คณิตศาสตร์</li>
+                    <li><i class="fa-solid fa-film"></i> <strong>งานอดิเรก:</strong> ดูหนัง (ชมภาพยนตร์และวิเคราะห์งานสร้าง)</li>
+                </ul>
+            </div>
+
+            <div class="skills-box">
+                <h3><i class="fa-solid fa-screwdriver-wrench" style="color: var(--secondary-blue);"></i> ทักษะด้านเทคโนโลยีและกิจกรรมสร้างสรรค์</h3>
+                
+                <div class="skill-group">
+                    <div class="skill-group-title">การเขียนโปรแกรมและเว็บเทคโนโลยี</div>
+                    <div class="skill-tags">
+                        <span class="skill-chip">HTML5 / CSS3</span>
+                        <span class="skill-chip">JavaScript</span>
+                        <span class="skill-chip">Python</span>
+                        <span class="skill-chip">Scratch</span>
+                        <span class="skill-chip">Git & GitHub</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <div class="skill-group-title">ทักษะด้านวิทยาศาสตร์และสื่อสร้างสรรค์</div>
+                    <div class="skill-tags">
+                        <span class="skill-chip">ปฏิบัติการทดลองวิทยาศาสตร์</span>
+                        <span class="skill-chip">การผลิตและตัดต่อภาพยนตร์</span>
+                        <span class="skill-chip">การประพันธ์โน้ตเพลง</span>
+                        <span class="skill-chip">การคิดวิเคราะห์เชิงระบบ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ส่วนผลงาน (Portfolio / Projects) -->
+    <section id="portfolio">
+        <div class="section-header">
+            <span class="section-badge">PORTFOLIO & PROJECTS</span>
+            <h2 class="section-title">ผลงานและ<span>โปรเจกต์</span></h2>
+        </div>
+
+        <!-- ปุ่มกรองหมวดหมู่ผลงาน -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+            <button class="filter-btn" data-filter="web">เว็บแอปพลิเคชัน</button>
+            <button class="filter-btn" data-filter="science">โครงงานวิทย์-คณิต</button>
+            <button class="filter-btn" data-filter="creative">สื่อสร้างสรรค์</button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- การ์ดผลงานที่ 1 -->
+            <div class="project-card" data-category="web">
+                <div class="project-banner">
+                    <span class="project-category">เว็บแอปพลิเคชัน</span>
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">เว็บไซต์ E-Portfolio ส่วนตัว</h3>
+                    <p class="project-desc">
+                        พัฒนาเว็บไซต์แฟ้มสะสมผลงานออนไลน์ด้วย HTML, CSS และ JavaScript รองรับการแสดงผลทุกขนาดหน้าจอและเผยแพร่ผ่าน GitHub Pages
+                    </p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/yourusername/portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fa-brands fa-github"></i> ซอร์สโค้ด (GitHub)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดผลงานที่ 2 -->
+            <div class="project-card" data-category="science">
+                <div class="project-banner" style="background: linear-gradient(135deg, #0284c7, #38bdf8);">
+                    <span class="project-category">โครงงานวิทย์-คณิต</span>
+                    <i class="fa-solid fa-flask"></i>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">บันทึกผลการทดลองแลปวิทยาศาสตร์ดิจิทัล</h3>
+                    <p class="project-desc">
+                        ประยุกต์ใช้ภาษา Python ในการวิเคราะห์ข้อมูลและสร้างกราฟแสดงผลการทดลองทางวิทยาศาสตร์และคณิตศาสตร์อย่างแม่นยำ
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>Data Analysis</span>
+                        <span>Sci-Math Lab</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/yourusername/science-lab-data" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fa-brands fa-github"></i> ดูโค้ดและผลวิเคราะห์
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดผลงานที่ 3 -->
+            <div class="project-card" data-category="creative">
+                <div class="project-banner" style="background: linear-gradient(135deg, #1d4ed8, #6366f1);">
+                    <span class="project-category">สื่อสร้างสรรค์</span>
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">โปรเจกต์บันทึกและเรียบเรียงโน้ตเพลง</h3>
+                    <p class="project-desc">
+                        เรียบเรียงและบันทึกโน้ตดนตรีในรูปแบบดิจิทัล พร้อมจัดทำสื่อประกอบการแสดงและเผยแพร่ผลงานสร้างสรรค์ด้านดนตรี
+                    </p>
+                    <div class="project-tech">
+                        <span>Music Notation</span>
+                        <span>Digital Media</span>
+                        <span>Creative Arts</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/yourusername/music-notes" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fa-brands fa-github"></i> ดูรายละเอียดโปรเจกต์
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ส่วนกิจกรรม (Activities) -->
+    <section id="activities">
+        <div class="section-header">
+            <span class="section-badge">ACTIVITIES & EXPERIENCES</span>
+            <h2 class="section-title">กิจกรรมและ<span>ประสบการณ์</span></h2>
+        </div>
+
+        <div class="activities-grid">
+            <!-- กิจกรรมที่ 1: ทำหนัง -->
+            <div class="activity-card">
+                <div class="activity-icon-box">
+                    <i class="fa-solid fa-clapperboard"></i>
+                </div>
+                <div class="activity-date"><i class="fa-solid fa-video"></i> กิจกรรมด้านสื่อและภาพยนตร์</div>
+                <h3 class="activity-title">ทำหนัง (ผลิตภาพยนตร์สั้น)</h3>
+                <p class="activity-desc">
+                    ต่อยอดจากความชื่นชอบในการดูหนัง สู่การลงมือปฏิบัติจริงในการเขียนบท ถ่ายทำ กำกับ และตัดต่อภาพยนตร์สั้น ถ่ายทอดเรื่องราวสร้างสรรค์ผ่านมุมมองของคนรุ่นใหม่
+                </p>
+                <span class="activity-tag">#FilmProduction #Storytelling</span>
+            </div>
+
+            <!-- กิจกรรมที่ 2: ทำแลปวิทยาศาสตร์ -->
+            <div class="activity-card">
+                <div class="activity-icon-box">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+                <div class="activity-date"><i class="fa-solid fa-flask"></i> กิจกรรมวิชาการแผนวิทย์-คณิต</div>
+                <h3 class="activity-title">ทำแลปวิทยาศาสตร์</h3>
+                <p class="activity-desc">
+                    ปฏิบัติการทดลองทางวิทยาศาสตร์ในห้องปฏิบัติการ ฝึกทักษะการตั้งสมมติฐาน การเก็บข้อมูล การวิเคราะห์ผลอย่างเป็นระบบ และการทำงานร่วมกันเป็นทีม
+                </p>
+                <span class="activity-tag">#ScienceLab #โรงเรียนธัญรัตน์</span>
+            </div>
+
+            <!-- กิจกรรมที่ 3: แต่งโน้ตเพลง -->
+            <div class="activity-card">
+                <div class="activity-icon-box">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <div class="activity-date"><i class="fa-solid fa-guitar"></i> กิจกรรมดนตรีและความคิดสร้างสรรค์</div>
+                <h3 class="activity-title">แต่งโน้ตเพลง</h3>
+                <p class="activity-desc">
+                    สร้างสรรค์ทำนองและเรียบเรียงโน้ตเพลง ผสานความรู้เรื่องจังหวะและสัดส่วนทางคณิตศาสตร์เข้ากับสุนทรียภาพทางดนตรีอย่างลงตัว
+                </p>
+                <span class="activity-tag">#MusicComposition #โน้ตเพลง</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ (Footer - ข้อมูลติดต่อสำหรับเผยแพร่สาธารณะ) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3><i class="fa-solid fa-laptop-code" style="color: var(--accent-blue);"></i> Yarinda.portfolio</h3>
+                <p>
+                    แฟ้มสะสมผลงานออนไลน์ (E-Portfolio) ของ น.ส.ญารินดา เอื้อเฟื้อ แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ โรงเรียนธัญรัตน์
+                </p>
+                <div class="social-icons">
+                    <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>เมนูลัด</h4>
+                <ul>
+                    <li><a href="#home">หน้าแรก</a></li>
+                    <li><a href="#about">แนะนำตัวและแผนการเรียน</a></li>
+                    <li><a href="#portfolio">ผลงานและโปรเจกต์</a></li>
+                    <li><a href="#activities">กิจกรรม (ทำหนัง / แลปวิทย์ / แต่งโน้ตเพลง)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>ข้อมูลติดต่อสาธารณะ</h4>
+                <ul>
+                    <li><i class="fa-solid fa-envelope" style="color: var(--accent-blue);"></i> yarinda.portfolio@example.com</li>
+                    <li><i class="fa-brands fa-github" style="color: var(--accent-blue);"></i> github.com/yourusername</li>
+                    <li><i class="fa-solid fa-school" style="color: var(--accent-blue);"></i> โรงเรียนธัญรัตน์ (แผนการเรียนวิทย์-คณิต)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 น.ส.ญารินดา เอื้อเฟื้อ | E-Portfolio สร้างด้วย HTML, CSS และ JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript สำหรับการทำงานของเมนูมือถือ, ระบบกรองผลงาน และ Active Menu -->
+    <script>
+        // 1. เปิด-ปิด เมนูบนโทรศัพท์มือถือ
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // ปิดเมนูอัตโนมัติเมื่อคลิกลิงก์บนมือถือ
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 2. ระบบกรองการ์ดผลงานตามหมวดหมู่
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. เปลี่ยนสถานะเมนู Active ตามการเลื่อนหน้าจอ (Scroll Spy)
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-links a:not(.btn-github-nav)');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === `#${current}`) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
